@@ -1,0 +1,9 @@
+Q3.9: Similarity calculations are only one component of total runtime. Clustering, ranking and prediction introduce additional costs. At K=15, theoretical pair reduction is 92.69%, while measured total runtime reduction is 65.10%.
+
+Q3.10: Yes. More clusters reduce candidate comparisons but may exclude useful neighbors. K=5 MAE=0.7243; K=50 MAE=0.7324.
+
+Q3.11: Comparison counts depend on squared cluster sizes. Unequal clusters generally require more comparisons than balanced clusters with the same K. For K=15, actual theoretical pairs are 1332840, compared with 1213035 for balanced clusters.
+
+Q3.12: Clustering can introduce more overhead than it saves when datasets are small, clustering is repeated frequently, or the number of prediction requests is low. Strict speedup=2.86x; relaxed speedup=1.24x in this experiment.
+
+Theoretical comparisons count unordered pairs across all users. Measured comparisons count directed target-to-candidate pairs for the same 30 evaluation users. These scopes are different. Dense memory assumes one float64 score per matrix entry, including diagonals. Target score storage estimates one float64 per examined directed pair; actual memory is not measured. Runtime values reuse the actual benchmarks from Parts 1 and 2. Offline time includes fitting, similarity and ranking. Online time is the median prediction time for the test batch. Feature construction, silhouette, validation and file I/O are excluded from the benchmark.

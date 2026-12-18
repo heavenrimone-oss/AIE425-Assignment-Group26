@@ -1,0 +1,3 @@
+user_id,item_id,rating,before,neighbors_before,after,neighbors_after,error_before,error_after,error_change,method,beta
+1912,2700,4,3.2846057046979866,1,-0.3188665175242358,1,0.7153942953020134,4.318866517524236,3.6034722222222224,mcs,10
+3353,260,5,5.0,1,2.0,1,0.0,3.0,3.0,raw_cosine,5

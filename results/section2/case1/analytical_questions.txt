@@ -1,0 +1,17 @@
+Q 2.1: Yes. Actual pair: users 3696 and 5473, 7 common items, raw cosine=0.9535, Pearson=-1.0000.
+Raw cosine measures angular alignment of positive ratings. Pearson measures centered deviations, which may be opposite.
+
+Q 2.2: No.  user_id  item_id  rating  raw_cosine      mcs      pcc  raw_error  mcs_error  error_increase
+    5827      608       5        4.75 1.555676 4.009009       0.25   3.444324        3.194324
+Mean-centering can remove useful rating-level information, and user means may be unreliable with sparse histories.
+
+Q 2.3: Yes. Consider neighbors rating the target item as 4, with their full means and the target mean also equal to 4. Their order can change while raw and centered predictions remain 4.
+Changing ranks need not change the weighted aggregate. This occurs when contributing ratings or deviations are identical, or changes in contributions cancel out.
+
+Performance comparison:
+    method  k  requested  successful    MAE   RMSE  Coverage
+raw_cosine 10       1865         293 0.8935 1.2511   15.7105
+       mcs 10       1865         289 0.9442 1.2089   15.4960
+       pcc 10       1865         303 0.9850 1.2392   16.2466
+
+Methods with different coverage must not be ranked solely by MAE or RMSE. Compare common-support errors and overall coverage together.

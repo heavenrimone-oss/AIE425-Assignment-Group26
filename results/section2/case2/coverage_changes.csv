@@ -1,0 +1,13 @@
+method,beta,common_predictions,gained_predictions,lost_predictions
+raw_cosine,5,195,205,98
+raw_cosine,10,192,440,101
+raw_cosine,20,241,716,52
+raw_cosine,40,264,1092,29
+mcs,5,178,243,111
+mcs,10,182,476,107
+mcs,20,232,786,57
+mcs,40,271,1127,18
+pcc,5,181,228,122
+pcc,10,193,452,110
+pcc,20,232,770,71
+pcc,40,275,1108,28

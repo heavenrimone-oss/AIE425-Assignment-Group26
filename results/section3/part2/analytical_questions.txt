@@ -1,0 +1,9 @@
+Q3.5: Yes. Aggregate feature similarity does not guarantee agreement on individual items. User 1112 has outside neighbor 1802 with discounted MCS 0.7663, above an inside neighbor score of 0.5396.
+
+Q3.6: Not necessarily. Even 80% fewer comparisons may lose useful neighbors. K=15 preserves 11.67% of global top-10 neighbors on average. Association with paired error change is r=-0.1462. This is descriptive, not causal.
+
+Q3.7: No. Restoring neighbors can help or hurt predictions. Strict/Relaxed MAE: 0.7315/0.7246. On 1657 shared observations: 0.7207/0.7088. Coverage: 93.78%/95.01%.
+
+Q3.8: More clusters usually restrict candidate pools, but partitions need not be nested. Observed NP@10: K=5: 50.00%, K=10: 17.33%, K=15: 11.67%, K=20: 8.00%, K=30: 6.33%, K=50: 2.67%.
+
+Boundary policy fixed before test comparison: one nearest external cluster, at most 10 external neighbors, same discounted MCS and k. Search time includes identifying the external cluster and computing its similarities. Global and strict benchmark times come from Part 1; relaxed is measured separately.

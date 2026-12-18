@@ -1,0 +1,29 @@
+Q 2.9: User-mean centering removes differences in users' rating habits. It compares whether two items are rated above or below each common user's usual rating level, rather than comparing only absolute ratings.
+
+Q 2.10: Yes. Consider three common users, each with observed ratings (3,5,1,1,1,1), giving a user mean of 2. The first item has mean rating 3 and the second has mean 5. Their centered vectors are (1,1,1) and (3,3,3). Adjusted cosine = 9/(sqrt(3)*sqrt(27)) = 1. Different item means can therefore coexist with perfect positive adjusted cosine. This is a constructed example.
+
+Q 2.11: Item relationships may be more stable when they are estimated from many users. However, a particular user may have unusual preferences or may have rated few neighboring items. Stable aggregate relationships do not guarantee accurate individual predictions. Temporal stability is not directly measured in this experiment.
+
+Q 2.12: No. Lower MAE on a smaller set of successful predictions may hide coverage limitations. Both methods must be compared on identical predicted observations, while separately reporting overall coverage.
+
+Best item-based beta: 40
+Best positive discount threshold: 40
+
+Overall results:
+  approach          method  beta  k  requested  successful    MAE   RMSE  Coverage
+User-Based             mcs    40 40       1865        1749 0.7213 0.9213   93.7802
+Item-Based adjusted_cosine    40 10       1865        1462 0.7582 1.0297   78.3914
+
+Common-support results:
+  approach  requested  successful    MAE   RMSE  Coverage  share_of_original_test
+User-Based       1352        1352 0.7160 0.9083     100.0                 72.4933
+Item-Based       1352        1352 0.7417 1.0058     100.0                 72.4933
+
+Popularity analysis uses training-count quartiles. Infrequent items have at most 22.0 training ratings; popular items have at least 222.75. The original 20 diagnostic items are also reported separately. Coverage changes and paired errors must be interpreted together with group sample sizes.
+
+      popularity_group  beta  requested  common_predictions  MAE_before  MAE_after  RMSE_before  RMSE_after  coverage_before  coverage_after  coverage_change  paired_MAE_before  paired_MAE_after  paired_MAE_improvement
+               Popular    40       1330                 153      0.9825     0.7421       1.2960      1.0110          13.0075         73.4586          60.4511             0.9573            0.7363                  0.2209
+            Infrequent    40         20                  17      1.1606     0.8949       1.5342      1.2245          85.0000        100.0000          15.0000             1.1606            0.9072                  0.2534
+                Middle    40        515                 162      0.8673     0.7863       1.1345      1.0591          33.2039         90.2913          57.0874             0.8599            0.8558                  0.0041
+  Selected_Frequent_10    40         38                   8      0.3750     0.4413       0.7906      0.7187          21.0526         84.2105          63.1579             0.3750            0.3245                  0.0505
+Selected_Infrequent_10    40          0                   0         NaN        NaN          NaN         NaN              NaN             NaN              NaN                NaN               NaN                     NaN

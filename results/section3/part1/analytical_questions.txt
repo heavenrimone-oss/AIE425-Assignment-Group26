@@ -1,0 +1,9 @@
+Q3.1: No. Highest silhouette occurs at K=5, with test MAE=0.7243 and coverage=93.67%. The validation-based recommendation choice is K=5. Silhouette measures feature-space separation, not rating accuracy. On 1496 common observations, lowest clustered MAE occurs at K=5.0.
+
+Q3.2: Yes. Similar aggregate features do not imply similar item preferences. Users 5516 and 3930 share a cluster but have Pearson=-1.0000.
+
+Q3.3: Ratings (5,1) and (1,5) have identical means, activity and standard deviations but Pearson=-1.
+
+Q3.4: No. Selected K=15 achieves MAE=0.7315, coverage=93.78%, versus global MAE=0.7213, coverage=93.78%. Candidate reduction=92.62%. Cluster compactness does not guarantee useful neighbors.
+
+Training-only features; fixed global neighborhoods; identical MCS, beta and k. Runtime includes K-means fitting, similarity calculation, ranking and prediction. Feature construction, silhouette evaluation, validation prediction and file I/O are excluded. Candidate reduction and measured runtime speedup are distinct.

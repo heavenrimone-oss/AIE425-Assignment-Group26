@@ -1,0 +1,4 @@
+user_1,user_2,mean_difference,common_items,union_items,jaccard_similarity,mean_absolute_difference_on_common_items
+2162,4633,0.018691588785046953,6,160,0.0375,2.0
+2162,399,0.018691588785046953,5,123,0.04065040650406504,1.6
+4633,399,0.0,5,75,0.06666666666666667,1.8

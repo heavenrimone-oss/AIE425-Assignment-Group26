@@ -1,0 +1,35 @@
+SECTION TWO: FINAL ENGINEERING RECOMMENDATION
+
+The recommended configuration was selected using validation data only and the documented coverage-aware selection criterion.
+
+Approach: User-Based
+Similarity measure: mcs
+Discount threshold: 40
+Neighborhood size: 40
+
+Validation MAE: 0.7570
+Validation RMSE: 0.9758
+Validation coverage: 94.97%
+Validation selection loss: 0.9201
+
+Test MAE: 0.7213
+Test RMSE: 0.9213
+Test coverage: 93.78%
+Successful predictions: 1749
+Neighbor retention after discounting: 0.08%
+Median prediction time: 0.036787 seconds
+
+The recommendation balances prediction accuracy and coverage among the tested configurations. User-based CF was evaluated with neighborhood sizes 5, 10, 20 and 40, whereas item-based CF used k=10. The results do not establish universal superiority of either approach.
+
+Neighbor stability is measured by retention of the original top-k neighborhood after discounting at the same neighborhood size. This does not measure temporal stability.
+
+Computational cost is evaluated using candidate-pair counts, overlap evidence, neighborhood storage, online neighbor checks, ranking time and median prediction time.
+
+With m users, n items and t target users, the dense worst-case similarity computation is O(t*m*n) for user-based CF and O(n*n*m) for full item-based CF. Sparse processing reduces actual observed work. Prediction with prepared neighborhoods requires O(k) work per request.
+
+Offline similarity generation time is not measured in this benchmark. File loading is also excluded from the prediction timing. Prediction timing includes the preparation of neighborhood lookup structures.
+
+Failure cases include large absolute prediction errors and missing predictions caused by insufficient usable neighborhood evidence. See the consolidated failure tables and previous case-study evidence.
+
+Common-support observations across all configurations: 5 out of 1865.
+Accuracy comparisons on common support must be interpreted together with overall prediction coverage.

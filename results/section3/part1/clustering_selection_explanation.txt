@@ -1,0 +1,1 @@
+Elbow K=15; highest silhouette K=5. Selected K=15 using at least 90% of maximum silhouette and K no larger than the elbow. WCSS measures compactness, while silhouette also measures separation.

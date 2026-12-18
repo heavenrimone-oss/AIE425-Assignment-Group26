@@ -1,0 +1,10 @@
+Q 1.4: Yes. Consider two users with 100 rated items each and only three shared items. Their common rating vectors are both (5, 1, 3).
+Cosine = 35 / (sqrt(35) * sqrt(35)) = 1.0000.
+Jaccard = 3 / (100 + 100 - 3) = 0.0152.
+Perfect angular agreement can therefore coexist with very low overlap relative to complete rating histories.
+
+Q 1.5: No. Thirty shared ratings generally provide more evidence than three, but overlap alone does not guarantee strong agreement or accurate predictions. Neighbor selection should consider similarity, overlap reliability and validation performance together.
+
+Q 1.6: No. With three common ratings, identical vectors (5, 1, 3) give cosine 1.0000. Adding ratings 1 and 5 for another shared item increases the overlap to four but reduces cosine to 0.8607. More common items do not necessarily increase similarity.
+
+Task 6: 85783 distinct pairs have high cosine but low Jaccard. Thus high cosine does not necessarily imply high relative overlap.

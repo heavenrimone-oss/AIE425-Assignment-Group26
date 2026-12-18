@@ -1,0 +1,13 @@
+CASE STUDY 1: ITEM RELATIONSHIPS AND PREDICTION DIFFERENCES
+
+User-based predictions use other users' ratings.
+Item-based predictions use the target user's own ratings on similar items, centered around that user's mean.
+Different contributors, similarity weights and rating deviations can therefore produce different predictions.
+
+Case 1: User 1112, Item 2329. User mean=3.4824. User-Based used 7 neighbors and predicted 4.7974; Item-Based used 1 similar items and predicted 1.0000. Lower absolute error: User-Based. Mean user-neighbor overlap=81.43 items; mean item-neighbor overlap=4.00 users. See the detailed ratings, deviations and weights in case_neighborhood_evidence.csv.
+Case 2: User 2153, Item 2193. User mean=3.8959. User-Based used 13 neighbors and predicted 4.0677; Item-Based used 1 similar items and predicted 1.0000. Lower absolute error: User-Based. Mean user-neighbor overlap=48.85 items; mean item-neighbor overlap=3.00 users. See the detailed ratings, deviations and weights in case_neighborhood_evidence.csv.
+Case 3: User 2153, Item 1518. User mean=3.8959. User-Based used 4 neighbors and predicted 3.7570; Item-Based used 1 similar items and predicted 1.0000. Lower absolute error: User-Based. Mean user-neighbor overlap=55.00 items; mean item-neighbor overlap=4.00 users. See the detailed ratings, deviations and weights in case_neighborhood_evidence.csv.
+Case 4: User 1912, Item 3812. User mean=2.5034. User-Based used 4 neighbors and predicted 3.6903; Item-Based used 1 similar items and predicted 1.0000. Lower absolute error: User-Based. Mean user-neighbor overlap=89.00 items; mean item-neighbor overlap=3.00 users. See the detailed ratings, deviations and weights in case_neighborhood_evidence.csv.
+Case 5: User 1698, Item 600. User mean=3.9289. User-Based used 2 neighbors and predicted 1.9607; Item-Based used 4 similar items and predicted 4.5000. Lower absolute error: Item-Based. Mean user-neighbor overlap=73.50 items; mean item-neighbor overlap=3.50 users. See the detailed ratings, deviations and weights in case_neighborhood_evidence.csv.
+
+Overlap counts have different units in the two approaches and do not establish causation by themselves.

@@ -1,0 +1,5 @@
+Q 2.8: Yes. Consider a neighbor with similarity -0.8 and three co-rated items. For beta=10, DF=0.3, so DS=-0.8*0.3=-0.24.
+
+The absolute similarity decreases from 0.8 to 0.24, while its numerical value increases from -0.8 to -0.24. If another neighbor has similarity -0.5 and at least 10 co-rated items, its discounted similarity remains -0.5. The first neighbor now ranks above the second numerically.
+
+However, both remain negative and are excluded from the positive-only neighborhood selection and prediction policy used in these experiments.

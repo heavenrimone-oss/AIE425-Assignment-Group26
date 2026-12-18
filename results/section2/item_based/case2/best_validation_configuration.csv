@@ -1,0 +1,2 @@
+method,beta,k,requested,successful,MAE,RMSE,Coverage,selection_loss
+adjusted_cosine,40,10,1551,1231,0.7473741473635397,1.0024224315334256,79.36814958091554,1.418451047971965

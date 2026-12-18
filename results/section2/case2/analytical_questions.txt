@@ -1,0 +1,21 @@
+Q 2.4: Yes. A negative similarity of -0.8 with DF=0.3 becomes -0.24. Its absolute magnitude decreases while its numerical value increases toward zero. Its rank among negative scores may change. In this implementation, all non-positive and undefined similarities remain excluded from prediction.
+
+Q 2.5: A larger beta penalizes more low-overlap neighbors. The updated top-k neighborhood may contain fewer users who rated the requested item, reducing coverage. However, coverage may also improve depending on the replacement neighbors.
+
+Q 2.6: Yes. Different similarity measures produce different score distributions and neighborhood rankings. Therefore, their optimal thresholds may differ.
+    method  beta  selection_loss
+       mcs    40        1.649446
+       pcc    40        1.681454
+raw_cosine    40        1.696750
+
+Q 2.7: Yes. Consider two neighbors A and B with original similarities 0.9 and 0.8, and overlaps of 3 and 10. For beta=10, their discounted similarities become 0.9*(3/10)=0.27 and 0.8*(10/10)=0.8. B now ranks above A and has greater weight if both contribute ratings for the target item.
+
+Threshold selection uses validation data only. The criterion minimizes absolute prediction error plus a chosen penalty of 4 per unavailable prediction, divided by the number of requested predictions. This balances error and coverage and is reported separately from standard MAE.
+
+Selected test results:
+    method  beta  k  requested  successful    MAE   RMSE  Coverage
+raw_cosine    40 10       1865        1356 0.8314 1.1119   72.7078
+       mcs    40 10       1865        1398 0.7962 1.0129   74.9598
+       pcc    40 10       1865        1383 0.8352 1.0508   74.1555
+
+Prediction performance must be interpreted together with coverage and common-support comparisons.

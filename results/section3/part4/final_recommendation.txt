@@ -1,0 +1,62 @@
+
+FINAL ENGINEERING DECISION
+
+Recommended configuration: Relaxed
+
+Selection criterion:
+Among the configurations within 5% of the minimum coverage-aware
+validation selection loss, choose the one needing the fewest
+similarity comparisons. Comparison counts are identical on every
+computer, whereas measured runtimes depend on the hardware, so
+runtimes are reported as supporting evidence and do not decide.
+This tolerance is a documented engineering heuristic.
+
+
+Selected configuration:
+MAE: 0.7246
+RMSE: 0.9277
+Coverage: 95.01%
+Candidate comparisons: 26375
+Measured runtime: 1.7224 seconds.
+
+Is the cheapest solution necessarily the best?
+No.
+
+Quantitative evidence:
+
+1. Strict clustering reduces candidate comparisons from
+   181170 to 13370,
+   but MAE changes from 0.7213 to 0.7315.
+
+2. Boundary relaxation changes coverage from
+   93.78% to 95.01% and MAE
+   from 0.7315 to 0.7246.
+
+3. Relaxed CF requires 1.7224s
+   compared with 2.1377s for global CF.
+
+4. At K=15, theoretical dense similarity memory is reduced
+   from 278.33 MiB to
+   20.38 MiB.
+
+Dataset-specific conclusions:
+The numerical results, selected configuration and optimal
+clustering granularity depend on MovieLens 1M, the split,
+the target users and the chosen experimental parameters.
+
+Generalizable conclusions:
+Clustering can reduce candidate comparisons.
+Similar aggregate rating behavior does not guarantee
+similar item preferences. Accuracy, coverage, memory
+and runtime must be considered together.
+
+Principal limitations:
+Additional external search cost and boundary-policy sensitivity.
+Only 30 target users were evaluated.
+The item-based method used a smaller tested neighborhood size.
+Memory values estimate float64 score storage, not actual RAM.
+User-based computations cover 30 target users, whereas
+item-based computation covers all training items.
+Runtime includes different workload scopes and is not a
+universal algorithm-speed comparison.
+The decision rule is retrospective and was not preregistered.

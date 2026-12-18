@@ -1,0 +1,10 @@
+SECTION ONE: DIAGNOSTIC CONCLUSION
+
+The training rating matrix is 97.14% sparse, which limits co-rating evidence and may reduce prediction coverage.
+Ratings 4 and 5 represent 57.52% of full observations, indicating concentration toward higher ratings.
+The most frequently rated 10% of items receive 44.45% of all ratings, suggesting unequal item popularity.
+User categories have different average rating habits. The activity-rating Pearson correlation is -0.2382. User rating bias should be considered in similarity calculations.
+Identical user means can coexist with very different histories. The largest Jaccard among the three Part 1 users is 0.0667.
+The target-user analysis contains 85783 distinct high-cosine, low-Jaccard pairs. The five documented counterexamples show why angular similarity alone is insufficient evidence of reliable neighbors.
+
+Subsequent experiments should examine mean-centering, overlap reliability, significance weighting, prediction accuracy and coverage using the fixed experimental split.

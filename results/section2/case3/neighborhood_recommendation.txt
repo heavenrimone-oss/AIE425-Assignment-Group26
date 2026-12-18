@@ -1,0 +1,20 @@
+NEIGHBORHOOD SIZE RECOMMENDATION
+
+Configurations were selected using validation data only. The selection criterion balances absolute prediction error and coverage using a penalty of 4 per unavailable prediction.
+
+Recommended method: mcs
+Recommended beta: 40
+Recommended k: 40
+Validation MAE: 0.7570
+Validation RMSE: 0.9758
+Validation coverage: 94.97%
+Validation selection loss: 0.9201
+
+Test MAE: 0.7213
+Test RMSE: 0.9213
+Test coverage: 93.78%
+
+Increasing k worsened accuracy for 26 distinct target users in at least one tested transition, on paired observations.
+Across the tested transitions, 4398 configuration-observation comparisons showed unchanged rating evidence.
+
+A larger neighborhood may improve coverage but can introduce less similar neighbors. Accuracy, coverage and computational cost should therefore be considered together. The recommended configuration is the best among the tested validation settings, not a universally optimal neighborhood size.

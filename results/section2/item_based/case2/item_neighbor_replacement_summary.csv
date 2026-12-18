@@ -1,0 +1,9 @@
+popularity_group,beta,replacement_percentage
+Frequent,5,62.0
+Frequent,10,90.0
+Frequent,20,96.0
+Frequent,40,96.0
+Infrequent,5,0.0
+Infrequent,10,0.0
+Infrequent,20,0.0
+Infrequent,40,0.0

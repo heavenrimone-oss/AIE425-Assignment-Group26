@@ -1,0 +1,13 @@
+method,beta,replacement_percentage
+mcs,5,89.0
+mcs,10,99.33333333333333
+mcs,20,100.0
+mcs,40,100.0
+pcc,5,88.0
+pcc,10,99.33333333333333
+pcc,20,100.0
+pcc,40,100.0
+raw_cosine,5,85.0
+raw_cosine,10,99.66666666666667
+raw_cosine,20,100.0
+raw_cosine,40,100.0

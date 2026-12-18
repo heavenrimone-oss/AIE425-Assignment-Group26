@@ -1,0 +1,2 @@
+user_id,item_id,rating,raw_cosine,mcs,pcc,raw_error,mcs_error,error_increase
+5827,608,5,4.75,1.5556756756756758,4.009009009009009,0.25,3.4443243243243242,3.1943243243243242

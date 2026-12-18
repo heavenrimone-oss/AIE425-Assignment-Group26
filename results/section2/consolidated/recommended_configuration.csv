@@ -1,0 +1,2 @@
+method,beta,k,requested,successful,MAE,RMSE,Coverage,selection_loss,approach
+mcs,40,40,1551,1473,0.7570226064054694,0.9758190099656388,94.97098646034816,0.9201123786171864,User-Based

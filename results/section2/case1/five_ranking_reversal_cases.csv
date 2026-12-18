@@ -1,0 +1,6 @@
+case_id,target_user,method_1,method_2,common_neighbors,removed_neighbors,added_neighbors,maximum_rank_movement
+1,262,raw_cosine,pcc,0,10,10,0
+2,728,raw_cosine,pcc,0,10,10,0
+3,918,raw_cosine,pcc,0,10,10,0
+4,1139,raw_cosine,pcc,0,10,10,0
+5,1714,raw_cosine,pcc,0,10,10,0
